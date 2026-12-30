@@ -13,5 +13,11 @@ ENV KONG_DATABASE=off \
     KONG_HEADERS=off \
     KONG_PROXY_ACCESS_LOG=/dev/stdout \
     KONG_PROXY_ERROR_LOG=/dev/stderr
+# Every request arrives through Vercel, or through nginx in Docker. Both put the visitor's address in this header and
+# overwrite faked ones. Without this, Kong sees one address for everybody and all visitors share one rate limit.
+ENV KONG_TRUSTED_IPS=0.0.0.0/0,::/0 \
+    KONG_REAL_IP_HEADER=X-Real-IP
+# When a restarted service is not found at first, look again after a second instead of 30.
+ENV KONG_DNS_NOT_FOUND_TTL=1
 EXPOSE 80
 ENTRYPOINT ["sh", "/start.sh"]

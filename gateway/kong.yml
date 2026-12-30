@@ -2,8 +2,11 @@
 _format_version: "3.0"
 
 services:
+  # If a service is down, visitors should hear it soon. Kong's own values for the timeout and retries would let them wait for minutes.
   - name: auth
     url: ${AUTH_URL}
+    connect_timeout: 3000
+    retries: 1
     routes:
       - name: auth
         paths: [/api/auth]
@@ -18,11 +21,13 @@ services:
 
   - name: quiz
     url: ${QUIZ_URL}
+    connect_timeout: 3000
+    retries: 1
     # Making a quiz from a long PDF takes a while.
     read_timeout: 120000
     routes:
       - name: quiz
-        paths: [/api/quizzes, /api/attempts]
+        paths: [/api/quizzes, /api/attempts, /api/shared, /api/progress]
         strip_path: false
     plugins:
       # Requests without a valid login never reach the service.

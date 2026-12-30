@@ -1,4 +1,4 @@
-# Only the gateway can be reached from outside. The services talk to each other on Docker's own network.
+# Only the web app can be reached from outside. It passes /api on to the gateway, and the gateway to the services.
 name: ai-quizzer
 
 x-service: &service
@@ -8,6 +8,13 @@ x-service: &service
       condition: service_healthy
 
 services:
+  web:
+    build: ./client
+    restart: unless-stopped
+    depends_on: [gateway]
+    ports:
+      - '8000:80'
+
   gateway:
     build: ./gateway
     restart: unless-stopped
@@ -16,8 +23,6 @@ services:
       AUTH_URL: http://auth:5001
       QUIZ_URL: http://quiz:5002
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?Run "npm run setup" first}
-    ports:
-      - '8000:80'
 
   auth:
     <<: *service
@@ -35,6 +40,14 @@ services:
       MONGO_URL: mongodb://root:${MONGO_PASSWORD}@mongo:27017/quiz?authSource=admin
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
       AI_URL: http://ai:5000
+
+  ai:
+    build: ./ai-service
+    restart: unless-stopped
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      # Only for tests with a stand-in instead of the real AI.
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com}
 
   mongo:
     image: mongo:8

@@ -14,6 +14,6 @@ export const config = {
     dailyLimits: {
         guest: Number(process.env.AI_DAILY_GUEST) || 2,
         user: Number(process.env.AI_DAILY_USER) || 10,
-        total: Number(process.env.AI_DAILY_TOTAL) || 80,
+        total: Number(process.env.AI_DAILY_TOTAL) || 60,
     },
 };

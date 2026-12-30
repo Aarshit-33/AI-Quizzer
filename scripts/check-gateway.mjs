@@ -45,14 +45,22 @@ await check('a changed token is refused', async () => {
 await check('a guest can take a ready-made quiz and see the result', async () => {
     const { body } = await call('GET', '/api/quizzes');
     assert.equal(body.quizzes.length, 4);
-    const quiz = (await call('GET', `/api/quizzes/${body.quizzes[0].id}`)).body;
-    assert.ok(!JSON.stringify(quiz).includes('correctIndex'));
-    const result = await call('POST', `/api/quizzes/${quiz.id}/attempts`, { answers: { [quiz.questions[0].id]: 0 } });
-    assert.deepEqual([result.status, result.body.total], [201, 5]);
+    const started = await call('POST', `/api/quizzes/${body.quizzes[0].id}/attempts`);
+    assert.equal(started.status, 201);
+    assert.ok(!JSON.stringify(started.body).includes('correctIndex'));
+    const attempt = `/api/attempts/${started.body.id}`;
+    assert.equal((await call('PUT', `${attempt}/answers`, { answers: { [started.body.questions[0].id]: 0 } })).status, 204);
+    const result = await call('POST', `${attempt}/finish`);
+    assert.deepEqual([result.status, result.body.total], [200, 5]);
     assert.equal((await call('GET', '/api/attempts')).body.length, 1);
 });
+await check('progress and shared links are open to users, and only to them', async () => {
+    assert.equal((await call('GET', '/api/progress')).body.quizzesTaken, 1);
+    assert.match((await call('GET', '/api/shared/unknown')).body.message, /link/);
+    for (const path of ['/api/progress', '/api/shared/unknown']) assert.equal((await call('GET', path, undefined, { authorization: '' })).status, 401);
+});
 await check('the AI service can not be reached from outside', async () => {
-    for (const path of ['/from-topic', '/from-notes', '/api/ai', '/ai/from-topic']) assert.equal((await call('POST', path, {})).status, 404);
+    for (const path of ['/from-topic', '/from-notes', '/api/ai', '/ai/from-topic']) assert.ok([404, 405].includes((await call('POST', path, {})).status), path);
 });
 await check('answers do not reveal which software runs here', async () => {
     const { headers } = await call('GET', '/api/quizzes');

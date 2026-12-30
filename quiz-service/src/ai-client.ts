@@ -7,6 +7,7 @@ const generated = z.object({
     title: text.max(120),
     questions: z.array(z.object({
         text,
+        topic: text.max(60),
         options: z.array(text).length(4),
         correctIndex: z.int().min(0).max(3),
         hint: text,
@@ -31,7 +32,7 @@ export async function generateQuiz(path: '/from-topic' | '/from-notes', input: o
     }
     const body: unknown = await res.json().catch(() => null);
     // These messages are written for users, for example "This PDF has no text in it".
-    if (res.status === 400 || res.status === 422 || res.status === 429) throw new HttpError(res.status, (body as { message?: string } | null)?.message ?? 'The AI could not use this input');
+    if ([400, 422, 429, 503].includes(res.status)) throw new HttpError(res.status, (body as { message?: string } | null)?.message ?? 'The AI could not use this input');
     const quiz = generated.safeParse(body);
     if (!res.ok || !quiz.success) {
         console.error('Bad answer from the AI service:', res.status, quiz.error?.message);
