@@ -117,10 +117,12 @@ def test_missing_key(monkeypatch):
 
 
 def test_ai_refuses():
-    groq.answers[MODELS[0]] = (200, {"can_make_quiz": False, "title": "", "questions": []})
+    no = (200, {"can_make_quiz": False, "title": "", "questions": []})
+    groq.answers = {model: no for model in MODELS}
     assert post("/from-topic", TOPIC)[0] == 422
-    assert len(groq.requests) == 1
-    groq.answers = {MODELS[0]: (429, ""), MODELS[1]: groq.answers[MODELS[0]]}
+    groq.answers = {MODELS[0]: no}
+    assert post("/from-topic", TOPIC)[0] == 200
+    groq.answers = {MODELS[0]: (429, ""), MODELS[1]: no}
     assert post("/from-topic", TOPIC)[0] == 429
 
 

@@ -109,19 +109,21 @@ def write_quiz(material: str, known_topics: list[str], difficulty: str, count: i
         raise UserError("The AI is not set up yet. Ready-made quizzes still work.", 503)
     known = f"<known_topics>{', '.join(known_topics)}</known_topics>\n" if known_topics else ""
     prompt = f"Write {count} questions. {LEVELS[difficulty]}\n\n{known}{material}"
-    busy = False
+    busy, refusals = False, 0
     for model in MODELS:
         try:
             quiz = ask(model, prompt, NotesQuiz if sections else Quiz)
             if not quiz.can_make_quiz:
-                # The small model sometimes refuses good material. If the big one was only busy, it should decide in a minute.
-                if busy:
-                    break
-                raise UserError("The AI could not make a quiz from this. Try something else.")
+                # Now and then a model refuses good material, so one "no" is not enough.
+                log.warning("%s refused the material", model)
+                refusals += 1
+                continue
             return build(quiz, count, sections or [])
         except (groq.GroqError, BadAnswer) as error:
             busy = busy or isinstance(error, groq.RateLimitError)
             log.warning("%s failed: %s %s", model, type(error).__name__, error)
+    if refusals == len(MODELS):
+        raise UserError("The AI could not make a quiz from this. Try something else.")
     if busy:
         raise UserError("The AI is busy right now. Please try again in a minute.", 429)
     raise UserError("The AI did not give a usable answer. Please try again.", 502)
