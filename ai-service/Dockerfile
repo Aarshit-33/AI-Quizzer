@@ -18,4 +18,4 @@ FROM base
 RUN useradd --create-home app
 USER app
 # One process with threads: the work is mostly waiting for the AI, and the search model is in memory only once.
-CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT:-5000} --threads 8 --timeout 100 app:app"]
+CMD ["sh", "-c", "exec gunicorn --bind 0.0.0.0:${PORT:-80} --threads 8 --timeout 100 app:app"]

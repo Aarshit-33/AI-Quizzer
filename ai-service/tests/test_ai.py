@@ -120,6 +120,8 @@ def test_ai_refuses():
     groq.answers[MODELS[0]] = (200, {"can_make_quiz": False, "title": "", "questions": []})
     assert post("/from-topic", TOPIC)[0] == 422
     assert len(groq.requests) == 1
+    groq.answers = {MODELS[0]: (429, ""), MODELS[1]: groq.answers[MODELS[0]]}
+    assert post("/from-topic", TOPIC)[0] == 429
 
 
 def test_input_is_checked_before_asking_the_ai():

@@ -114,6 +114,9 @@ def write_quiz(material: str, known_topics: list[str], difficulty: str, count: i
         try:
             quiz = ask(model, prompt, NotesQuiz if sections else Quiz)
             if not quiz.can_make_quiz:
+                # The small model sometimes refuses good material. If the big one was only busy, it should decide in a minute.
+                if busy:
+                    break
                 raise UserError("The AI could not make a quiz from this. Try something else.")
             return build(quiz, count, sections or [])
         except (groq.GroqError, BadAnswer) as error:
