@@ -1,5 +1,7 @@
 # AI Quizzer
 
+**[Try it live](https://ai-quizzer-teal.vercel.app)**, no account needed.
+
 Turn your notes, a PDF or any topic into a quiz, take it against the clock, and see which topics you have mastered and which need work.
 
 - **AI quizzes** from a topic, notes or a PDF. Every answer from your notes shows where it came from
@@ -28,6 +30,8 @@ Turn your notes, a PDF or any topic into a quiz, take it against the clock, and 
 **Sharing.** The link has a random code of 72 bits. The leaderboard counts everyone's first try, because after that they have seen the answers.
 
 **Login.** The auth service signs tokens with a private key. Kong and the quiz service only have the public key, so they can check a login but never create one.
+
+**Online.** `vercel.json` runs the same five parts on Vercel, with a database at MongoDB Atlas (`ATLAS_URL`). Only the web app and Kong get requests from outside. One difference to Docker: Vercel shares environment variables between all services of a project, so there the private login key isn't limited to the login service.
 
 **When the AI fails.** Its answers must fit a strict format and are checked again. If one model is busy or gives a bad answer, a second one tries. If both fail, the user is told, and it doesn't count towards their daily limit.
 

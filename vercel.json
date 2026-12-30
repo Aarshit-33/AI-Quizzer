@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["bom1"],
+  "services": {
+    "client": {
+      "root": "client/",
+      "framework": "vite",
+      "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+    },
+    "gateway": {
+      "root": "gateway/",
+      "entrypoint": "Dockerfile",
+      "bindings": [
+        { "type": "service", "service": "auth-service", "format": "url", "env": "AUTH_URL" },
+        { "type": "service", "service": "quiz-service", "format": "url", "env": "QUIZ_URL" }
+      ]
+    },
+    "auth-service": { "root": "auth-service/", "framework": "express", "entrypoint": "src/server.ts" },
+    "quiz-service": {
+      "root": "quiz-service/",
+      "framework": "express",
+      "entrypoint": "src/server.ts",
+      "bindings": [{ "type": "service", "service": "ai-service", "format": "url", "env": "AI_URL" }]
+    },
+    "ai-service": { "root": "ai-service/", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "gateway" } },
+    { "source": "/(.*)", "destination": { "service": "client" } }
+  ]
+}

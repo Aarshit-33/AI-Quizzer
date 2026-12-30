@@ -4,8 +4,15 @@ function required(name: string): string {
     return value;
 }
 
+/** Online, all services share one address for the database server. Each one only uses its own database on it. */
+function atlasUrl(database: string): string {
+    const url = new URL(required('ATLAS_URL'));
+    url.pathname = database;
+    return url.href;
+}
+
 export const config = {
-    mongoUrl: required('MONGO_URL'),
+    mongoUrl: process.env.MONGO_URL ?? atlasUrl('quiz'),
     /** PEM key as base64. It can check tokens but not create them. */
     publicKey: Buffer.from(required('JWT_PUBLIC_KEY'), 'base64').toString(),
     aiUrl: required('AI_URL'),

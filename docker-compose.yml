@@ -39,7 +39,7 @@ services:
     environment:
       MONGO_URL: mongodb://root:${MONGO_PASSWORD}@mongo:27017/quiz?authSource=admin
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
-      AI_URL: http://ai:5000
+      AI_URL: http://ai
 
   ai:
     build: ./ai-service
