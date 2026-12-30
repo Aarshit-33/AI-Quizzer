@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Your notes are cut into small sections. The sections closest to what you asked for go to the AI. The AI writes questions and names the section each one came from. The quote you see is copied from that section." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Your notes are cut into small sections. The sections closest to what you asked for go to the AI. The AI writes questions and names the section each one came from. The quote you see is copied from that section.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker><marker id="m" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 6L12 0M0 6H12M0 6L12 12" fill="none" stroke="#111" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="400" rx="12" fill="#fff"/>
+<rect x="40" y="72" width="150" height="150" rx="6" fill="#fff" stroke="#111" stroke-width="2"/>
+<path d="M58 98H172" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 116H172" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 134H130" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 152H172" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 170H172" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 188H130" stroke="#b5b5b5" stroke-width="4" stroke-linecap="round"/>
+<rect x="292" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="314" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="336" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="358" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="82" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="292" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="314" y="104" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="336" y="104" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="358" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="104" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="292" y="126" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="314" y="126" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="336" y="126" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="358" y="126" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="126" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="126" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="126" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="126" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="292" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="314" y="148" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="336" y="148" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="358" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="148" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="292" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="314" y="170" width="17" height="17" rx="3" fill="#c93a08"/>
+<rect x="336" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="358" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="170" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="292" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="314" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="336" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="358" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="380" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="402" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="424" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="446" y="192" width="17" height="17" rx="3" fill="#dcdcdc"/>
+<rect x="530" y="72" width="180" height="150" rx="10" fill="#111" stroke="#111" stroke-width="2"/>
+<text x="620" y="128" font-size="40" font-weight="700" fill="#fff" text-anchor="middle">AI</text>
+<text x="620" y="160" font-size="15" fill="#ddd" text-anchor="middle">answers:</text>
+<text x="620" y="184" font-size="15" font-weight="600" fill="#ff9a70" text-anchor="middle">“from section 17”</text>
+<rect x="774" y="72" width="196" height="150" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="788" y="98" font-size="14" font-weight="700" fill="#111">What do cells use</text>
+<text x="788" y="116" font-size="14" font-weight="700" fill="#111">as energy?</text>
+<rect x="788" y="130" width="168" height="80" rx="6" fill="#f2f2f2"/>
+<text x="798" y="150" font-size="13" font-weight="700" fill="#111">From your notes</text>
+<text x="798" y="170" font-size="13" fill="#111">“Mitochondria turn</text>
+<text x="798" y="188" font-size="13" fill="#111">sugar into ATP …”</text>
+<path d="M198 147H284" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+<path d="M474 147H524" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+<path d="M716 147H768" fill="none" stroke="#111" stroke-width="2" marker-end="url(#a)"/>
+<path d="M380 66V40H872V64" fill="none" stroke="#c93a08" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="626" y="32" font-size="14" font-weight="600" fill="#b93407" text-anchor="middle">the quote is copied from your notes, not written by the AI</text>
+<circle cx="44" cy="270" r="14" fill="#111"/><text x="44" y="275.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="68" y="276" font-size="18" font-weight="700" fill="#111">You add notes</text>
+<text x="30" y="312" font-size="15" fill="#111">Text, or a PDF with</text>
+<text x="30" y="333" font-size="15" fill="#111">up to 150 pages.</text>
+<circle cx="300" cy="270" r="14" fill="#111"/><text x="300" y="275.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="324" y="276" font-size="18" font-weight="700" fill="#111">Find what matters</text>
+<text x="286" y="312" font-size="15" fill="#111">Cut into short sections. The</text>
+<text x="286" y="333" font-size="15" fill="#111">24 closest in meaning to your</text>
+<text x="286" y="354" font-size="15" fill="#111">question are picked.</text>
+<circle cx="544" cy="270" r="14" fill="#111"/><text x="544" y="275.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="568" y="276" font-size="18" font-weight="700" fill="#111">Write questions</text>
+<text x="530" y="312" font-size="15" fill="#111">The AI sees only those</text>
+<text x="530" y="333" font-size="15" fill="#111">sections, and must say</text>
+<text x="530" y="354" font-size="15" fill="#111">which one it used.</text>
+<circle cx="788" cy="270" r="14" fill="#111"/><text x="788" y="275.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="812" y="276" font-size="18" font-weight="700" fill="#111">Check and save</text>
+<text x="774" y="312" font-size="15" fill="#111">Questions with missing or</text>
+<text x="774" y="333" font-size="15" fill="#111">doubled answers are</text>
+<text x="774" y="354" font-size="15" fill="#111">thrown away.</text>
+</svg>

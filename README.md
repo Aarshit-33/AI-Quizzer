@@ -1,63 +1,125 @@
 # AI Quizzer
 
-**[Try it live](https://ai-quizzer-teal.vercel.app)**, no account needed.
+Reading your notes again feels like learning. Being asked about them shows what you really know. AI Quizzer turns your notes, a PDF or any topic into a quiz, and keeps track of what you have mastered.
 
-Turn your notes, a PDF or any topic into a quiz, take it against the clock, and see which topics you have mastered and which need work.
+**[Try it live](https://ai-quizzer-teal.vercel.app)**. Click **Try it without an account** and start right away.
 
-- **AI quizzes** from a topic, notes or a PDF. Every answer from your notes shows where it came from
-- **Timed quizzes** that hand themselves in when the time is up
-- **Progress by topic**, and progress tests that ask again about what you got wrong
-- **Sharing by link**, with or without an account, a leaderboard, and the hardest questions for the owner
+![Home screen: choose a topic, notes or a PDF, then difficulty, length and time limit](docs/home.png)
 
-## How it works
+<p>
+  <img src="docs/question.png" width="32%" alt="A question with four answers and a running clock">
+  <img src="docs/result.png" width="32%" alt="A result with the explanation and the matching part of the user's notes">
+  <img src="docs/progress-screen.png" width="32%" alt="Progress with the average score, the last scores and topics that need work">
+</p>
 
-![The browser loads the web app. Kong checks every request and is the only way to the login and quiz services. The quiz service asks the AI service, which asks Groq. Accounts and quizzes are in two separate MongoDB databases.](docs/architecture.png)
+## What you can do
 
-| Part | Job |
-|---|---|
-| **gateway** | The only way to the services. Checks the login token, limits requests per visitor and limits password guessing |
-| **auth-service** | Sign-up, login, logout, and guest accounts that delete themselves after a day |
-| **quiz-service** | Quizzes, the clock, scores, progress, sharing and daily AI limits. Correct answers never leave it before a quiz is handed in |
-| **ai-service** | Reads notes and PDFs, finds the parts that matter and asks the AI for questions. Not reachable from outside |
-| **client** | The web app |
+- **Make a quiz** from a topic, your notes or a PDF. Pick how hard, how long and how much time.
+- **See where an answer comes from.** Quizzes from notes show you the exact part of your notes.
+- **Race the clock.** When the time is up, the quiz hands itself in.
+- **Know your weak spots.** Every question belongs to a topic, and you see which ones need work.
+- **Take a progress test** that asks again, in new words, about what you got wrong.
+- **Share a quiz by link.** Friends can take it with or without an account. There is a leaderboard, and you see which questions were hardest.
 
-**Quiz from your notes (RAG).** Long notes don't fit into one request to a free AI plan. LangChain splits them into small sections, a small language model turns each into a vector, and FAISS finds the ones closest in meaning to what you want to be asked about. Only those go to the AI. The AI answers with the number of a section, so the quote you see is always copied from your notes and never made up.
+### Good to know
 
-**The clock.** Starting a quiz saves an attempt with a deadline in the database. The server refuses answers after it, so changing the clock on the PC or reloading doesn't help. A unique index allows only one open attempt per person and quiz, so a second tab can't restart the time. Nothing has to run in the background: a late attempt is closed and scored when someone next looks at it.
+- **Guests** can make 2 AI quizzes a day, and people with an account 10. Ready-made quizzes have no limit.
+- **A guest account is deleted after 24 hours**, with everything in it.
+- **Your notes** are not stored as a whole. Parts of them are sent to Groq, the company that runs the AI, and the parts that questions came from are saved with your quiz. Don't use secret documents.
+- **The AI can be wrong.** Check important facts.
+- **PDFs** can have up to 150 pages and 3 MB. Scanned pages don't work, because they are pictures and not text.
 
-**Progress.** Each question belongs to a topic. The last 10 answers of a topic decide its status: under half right needs work, and at least 8 of 10 is mastered, with 5 answers as the minimum. Because old answers drop out, early mistakes don't count forever. The AI gets the topic names a user already has, so "Joins" and "SQL joins" don't become two topics.
-
-**Sharing.** The link has a random code of 72 bits. The leaderboard counts everyone's first try, because after that they have seen the answers.
-
-**Login.** The auth service signs tokens with a private key. Kong and the quiz service only have the public key, so they can check a login but never create one.
-
-**Online.** `vercel.json` runs the same five parts on Vercel, with a database at MongoDB Atlas (`ATLAS_URL`). Only the web app and Kong get requests from outside. One difference to Docker: Vercel shares environment variables between all services of a project, so there the private login key isn't limited to the login service.
-
-**When the AI fails.** Its answers must fit a strict format and are checked again. If one model is busy or gives a bad answer, a second one tries. If both fail, the user is told, and it doesn't count towards their daily limit.
-
-## Run it
+## Run it on your PC
 
 You need [Docker](https://www.docker.com/) and Node.js 24.
 
 ```bash
 npm run setup   # creates .env with new random keys
-npm start       # http://localhost:8000
+npm start       # then open http://localhost:8000
 ```
 
-For AI quizzes, add a free key from [console.groq.com](https://console.groq.com/keys) to `.env`. Everything else works without it.
+To make AI quizzes, get a free key from [console.groq.com](https://console.groq.com/keys) and add it to `.env` as `GROQ_API_KEY`. Everything else works without it.
 
-To work on the web app, keep that running and start `npm run dev` in `client`.
+Want to change the web app? Keep that running and start `npm run dev` in `client`.
 
-## Test it
+## How it works
+
+![You open the web app. It asks Kong, the only way in. Kong passes requests to the login service or the quiz service, each with its own database. Only the quiz service can call the AI service, which asks Groq.](docs/architecture.svg)
+
+The app is split into small services, and each one has a single job. If the AI service is down, you can still log in, take ready-made quizzes and see your progress.
+
+| Part | Its job | Built with |
+|---|---|---|
+| `client` | All the screens | React 19, TypeScript, Tailwind CSS 4, shadcn/ui, TanStack Query |
+| `gateway` | The front door: checks logins and limits requests | Kong |
+| `auth-service` | Accounts, guests and logins | Node.js 24, Express 5, Mongoose |
+| `quiz-service` | Quizzes, the clock, scores, progress and sharing | Node.js 24, Express 5, Mongoose |
+| `ai-service` | Reads notes and asks the AI for questions | Python, Flask, LangChain, FAISS, Groq |
+
+### From notes to questions
+
+![Your notes are cut into sections. The ones closest to your question go to the AI. It writes questions and names the section each came from. The quote is copied from that section.](docs/notes-to-quiz.svg)
+
+A whole PDF is too much for one request to a free AI plan, so the app first finds the parts that matter. This is called RAG (retrieval-augmented generation):
+
+1. LangChain cuts the notes into short sections.
+2. A small language model turns each section into a list of numbers that stands for its meaning.
+3. FAISS finds the sections whose meaning is closest to what you want to be asked about. If you don't say, the app takes sections spread over all your notes.
+
+AIs sometimes make up quotes. This one never gets the chance: it only gives the number of a section, and our own code copies the text.
+
+If a model is busy, gives a broken answer or refuses, a second one tries. If that fails too, you are told, and it doesn't use up one of your quizzes for the day.
+
+### The clock
+
+![A five minute quiz. Reloading or losing the connection doesn't stop the clock. Answers count until the end plus two seconds, then they are refused.](docs/clock.svg)
+
+The server keeps the time, so changing the clock on your PC doesn't help. Opening the quiz in a second tab doesn't either: the database allows only one open try per person and quiz.
+
+The right answers stay on the server until you hand in. You won't find them with the browser's developer tools.
+
+### Progress
+
+![The last ten answers decide. Three of ten needs work and gets easy questions, six of ten is learning and gets medium ones, nine of ten is mastered and gets hard ones.](docs/progress.svg)
+
+Only the last 10 answers of a topic count, so early mistakes are forgiven. A topic is mastered when at least 80% of them are right, and you have answered at least 5.
+
+The AI is told which topics you already have. Otherwise "Joins" and "SQL joins" would turn into two.
+
+### Login
+
+![The login service signs a token with a private key. Kong and the quiz service check it with the public key. A cookie gets a new token every 15 minutes.](docs/login.svg)
+
+The token is kept in memory, and the cookie can't be read by scripts on the page. Passwords and cookies are stored only as hashes. Kong allows 10 login attempts a minute for each visitor.
+
+### What is stored
+
+![The auth database has users and sessions. The quiz database has quizzes, attempts and daily AI use.](docs/data.svg)
+
+The two services never look into each other's database. The quiz service only learns your id and name, from the login token.
+
+All endpoints are listed in [docs/api.md](docs/api.md).
+
+## Tests
 
 ```bash
-node scripts/check-gateway.mjs                      # the running app, through Kong
-docker build --target test ai-service               # AI service, no key needed
+node scripts/check-gateway.mjs            # the running app, through Kong
+docker build --target test ai-service     # the AI service, no key needed
 
-docker run -d --rm -p 27018:27017 mongo:8           # a throwaway database for the other two
+docker run -d --rm -p 27018:27017 mongo:8 # a throwaway database for the other two
 npm test --prefix auth-service
 npm test --prefix quiz-service
 ```
+
+## Put it online
+
+The live version runs on Vercel, with the database at MongoDB Atlas. `vercel.json` describes all five parts. Set `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY`, `GROQ_API_KEY` and `ATLAS_URL` in the Vercel project.
+
+## Known limits
+
+- On Vercel, all services of a project share their settings. The login service is the only one that uses the private key, but there it isn't the only one that could read it. With Docker it is.
+- On the free plan, services go to sleep when nobody is there. The first visit after that can be slow.
+- Free AI plans have limits too, so all users together can make 60 AI quizzes a day.
 
 ## Future scope
 
