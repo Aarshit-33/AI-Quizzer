@@ -1,0 +1,8 @@
+{
+  "name": "ai-quizzer",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "docker compose up --build"
+  }
+}

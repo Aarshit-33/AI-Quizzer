@@ -1,0 +1,47 @@
+# Kong's whole setup. start.sh fills in the ${...} parts and starts Kong without a database.
+_format_version: "3.0"
+
+services:
+  - name: auth
+    url: ${AUTH_URL}
+    routes:
+      - name: auth
+        paths: [/api/auth]
+        strip_path: false
+      # Slows down password guessing. Refreshing and logging out stay on the general limit.
+      - name: auth-attempts
+        paths: ["~/api/auth/(login|signup|guest)$"]
+        strip_path: false
+        plugins:
+          - name: rate-limiting
+            config: { minute: 10, policy: local }
+
+  - name: quiz
+    url: ${QUIZ_URL}
+    # Making a quiz from a long PDF takes a while.
+    read_timeout: 120000
+    routes:
+      - name: quiz
+        paths: [/api/quizzes, /api/attempts]
+        strip_path: false
+    plugins:
+      # Requests without a valid login never reach the service.
+      - name: jwt
+        config: { claims_to_verify: [exp] }
+
+# The AI service has no route here on purpose. Only the quiz service can reach it.
+
+consumers:
+  - username: web-app
+    jwt_secrets:
+      # "key" must match the issuer in auth-service/src/tokens.ts.
+      - key: ai-quizzer
+        algorithm: RS256
+        rsa_public_key: "${JWT_PUBLIC_KEY}"
+
+plugins:
+  # For each visitor, by address.
+  - name: rate-limiting
+    config: { minute: 120, policy: local, limit_by: ip }
+  - name: request-size-limiting
+    config: { allowed_payload_size: 5 }
