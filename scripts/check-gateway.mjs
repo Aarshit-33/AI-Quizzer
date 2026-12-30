@@ -66,7 +66,7 @@ await check('answers do not reveal which software runs here', async () => {
     const { headers } = await call('GET', '/api/quizzes');
     for (const name of ['server', 'via', 'x-powered-by']) assert.doesNotMatch(headers.get(name) ?? '', /kong|express/i);
 });
-// Kong counts per clock minute, so up to 20 can pass if a new minute starts in between.
+// Tries are counted per clock minute, so up to 20 can pass if a new minute starts in between.
 await check('password guessing is stopped after 10 tries a minute', async () => {
     const tries = await Promise.all(Array.from({ length: 40 }, () => call('POST', '/api/auth/login', { username: 'nobody', password: 'wrong-horse' })));
     assert.ok(tries.filter((t) => t.status === 401).length <= 20, tries.map((t) => t.status).join());

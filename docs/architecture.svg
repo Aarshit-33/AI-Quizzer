@@ -18,13 +18,13 @@
 <text x="406" y="178" font-size="15" fill="#fff">The only way in.</text>
 <text x="406" y="198" font-size="15" fill="#fff">Checks your login.</text>
 <text x="406" y="218" font-size="15" fill="#fff">Stops visitors who</text>
-<text x="406" y="238" font-size="15" fill="#fff">send too much, or</text>
-<text x="406" y="258" font-size="15" fill="#fff">guess passwords.</text>
+<text x="406" y="238" font-size="15" fill="#fff">send too much.</text>
 <rect x="626" y="76" width="222" height="136" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="642" y="106" font-size="19" font-weight="700" fill="#111">Login service</text>
 <text x="642" y="128" font-size="15" font-weight="600" fill="#b93407">Node.js, Express</text>
-<text x="642" y="154" font-size="15" fill="#111">Accounts and guests.</text>
-<text x="642" y="174" font-size="15" fill="#111">Hands out login tokens.</text>
+<text x="642" y="154" font-size="15" fill="#111">Accounts, guests, login</text>
+<text x="642" y="174" font-size="15" fill="#111">tokens. Stops people who</text>
+<text x="642" y="194" font-size="15" fill="#111">guess passwords.</text>
 <path d="M886 96v94a49 12 0 0 0 98 0v-94" fill="#111"/><ellipse cx="935" cy="96" rx="49" ry="12" fill="#444"/><text x="935" y="134" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Accounts</text><text x="935" y="156" font-size="14" fill="#fff" text-anchor="middle">MongoDB</text>
 <text x="935" y="174" font-size="14" fill="#fff" text-anchor="middle">people, logins</text>
 <rect x="626" y="246" width="222" height="136" rx="10" fill="#fff" stroke="#111" stroke-width="2"/>

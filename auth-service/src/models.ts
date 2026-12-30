@@ -18,6 +18,14 @@ const sessionSchema = new Schema({
     expiresAt: { type: Date, required: true, expires: 0 },
 });
 
+/** How often one visitor tried to log in or sign up within one minute. */
+const triesSchema = new Schema({
+    _id: String,
+    count: { type: Number, required: true },
+    expiresAt: { type: Date, required: true, expires: 0 },
+});
+
 export type User = HydratedDocument<InferSchemaType<typeof userSchema>>;
 export const UserModel = model('User', userSchema);
 export const SessionModel = model('Session', sessionSchema);
+export const TriesModel = model('Tries', triesSchema);

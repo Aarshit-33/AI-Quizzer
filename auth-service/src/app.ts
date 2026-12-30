@@ -4,6 +4,7 @@ import type { ErrorRequestHandler, Request } from 'express';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import { config } from './config.ts';
+import { limitTries } from './limit.ts';
 import { UserModel } from './models.ts';
 import { checkPassword, hashPassword } from './passwords.ts';
 import { COOKIE, endSession, findSession, sessionBody, startSession } from './tokens.ts';
@@ -29,14 +30,14 @@ app.use(async (_req, _res, next) => {
 
 app.get('/health', (_req, res) => void res.json({ status: 'ok' }));
 
-app.post('/api/auth/signup', async (req, res) => {
+app.post('/api/auth/signup', limitTries, async (req, res) => {
     const body = signupBody.parse(req.body);
     await UserModel.init(); // The unique index must exist, or two people could take one name.
     const user = await UserModel.create({ username: body.username, passwordHash: await hashPassword(body.password) });
     res.status(201).json(await startSession(res, user));
 });
 
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', limitTries, async (req, res) => {
     const body = loginBody.parse(req.body);
     const user = await UserModel.findOne({ username: body.username });
     if (!(await checkPassword(body.password, user?.passwordHash)) || !user) {
@@ -46,7 +47,7 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 /** A private account for trying the app. It is deleted with everything in it after a day. */
-app.post('/api/auth/guest', async (_req, res) => {
+app.post('/api/auth/guest', limitTries, async (_req, res) => {
     const user = await UserModel.create({
         username: `guest-${randomBytes(4).toString('hex')}`,
         isGuest: true,

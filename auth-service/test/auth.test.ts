@@ -10,7 +10,7 @@ process.env.MONGO_URL = process.env.TEST_MONGO_URL ?? 'mongodb://localhost:27018
 if (!new URL(process.env.MONGO_URL).pathname.endsWith('_test')) throw new Error('The tests need a database whose name ends in _test');
 process.env.JWT_PRIVATE_KEY = Buffer.from(keys.privateKey).toString('base64');
 const { app } = await import('../src/app.ts');
-const { SessionModel, UserModel } = await import('../src/models.ts');
+const { SessionModel, TriesModel, UserModel } = await import('../src/models.ts');
 
 const server = app.listen(0);
 const url = `http://localhost:${(server.address() as AddressInfo).port}/api/auth`;
@@ -18,8 +18,8 @@ const newName = () => `u${randomBytes(6).toString('hex')}`;
 const password = 'correct-horse';
 
 /** Sends a request and gives back the refresh cookie, the way a browser would keep it. */
-async function post(path: string, body?: unknown, cookie = '') {
-    const res = await fetch(url + path, { method: 'POST', headers: { 'Content-Type': 'application/json', cookie }, body: body === undefined ? undefined : JSON.stringify(body) });
+async function post(path: string, body?: unknown, cookie = '', visitor = newName()) {
+    const res = await fetch(url + path, { method: 'POST', headers: { 'Content-Type': 'application/json', cookie, 'X-Visitor': visitor }, body: body === undefined ? undefined : JSON.stringify(body) });
     const setCookie = res.headers.get('set-cookie') ?? '';
     return { status: res.status, body: await res.json().catch(() => null) as any, setCookie, cookie: setCookie.split(';')[0]! };
 }
@@ -111,4 +111,18 @@ test('the database holds no usable passwords or tokens', async () => {
 
 test('the old open addresses are gone', async () => {
     for (const path of ['/getUser', '/verify']) assert.equal((await post(path, { username: { $ne: null } })).status, 404);
+});
+
+test('password guessing is stopped after 10 tries a minute, only for that visitor', async () => {
+    await TriesModel.init();
+    const guess = (visitor: string) => post('/login', { username: 'nobody', password: 'wrong-horse' }, '', visitor);
+    // Not across the end of a minute, where counting starts again.
+    const left = 60_000 - (Date.now() % 60_000);
+    if (left < 5000) await new Promise((resolve) => setTimeout(resolve, left));
+    const all = await Promise.all(Array.from({ length: 30 }, () => guess('1.2.3.4')));
+    assert.equal(all.filter((r) => r.status === 401).length, 10);
+    assert.equal(all.filter((r) => r.status === 429).length, 20);
+    assert.equal((await post('/guest', undefined, '', '1.2.3.4')).status, 429);
+    assert.equal((await post('/refresh', undefined, '', '1.2.3.4')).status, 401);
+    assert.equal((await guess('5.6.7.8')).status, 401);
 });

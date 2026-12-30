@@ -11,13 +11,11 @@ services:
       - name: auth
         paths: [/api/auth]
         strip_path: false
-      # Slows down password guessing. Refreshing and logging out stay on the general limit.
-      - name: auth-attempts
-        paths: ["~/api/auth/(login|signup|guest)$"]
-        strip_path: false
-        plugins:
-          - name: rate-limiting
-            config: { minute: 10, policy: local }
+    plugins:
+      # The login service limits password guessing for each visitor, so it has to know who is asking.
+      - name: pre-function
+        config:
+          access: ['kong.service.request.set_header("X-Visitor", kong.client.get_forwarded_ip())']
 
   - name: quiz
     url: ${QUIZ_URL}
@@ -45,7 +43,7 @@ consumers:
         rsa_public_key: "${JWT_PUBLIC_KEY}"
 
 plugins:
-  # For each visitor, by address.
+  # For each visitor, by address. Every copy of Kong counts for itself, so this only stops floods.
   - name: rate-limiting
     config: { minute: 120, policy: local, limit_by: ip }
   - name: request-size-limiting

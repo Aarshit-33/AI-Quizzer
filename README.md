@@ -90,7 +90,9 @@ The AI is told which topics you already have. Otherwise "Joins" and "SQL joins" 
 
 ![The login service signs a token with a private key. Kong and the quiz service check it with the public key. A cookie gets a new token every 15 minutes.](docs/login.svg)
 
-The token is kept in memory, and the cookie can't be read by scripts on the page. Passwords and cookies are stored only as hashes. Kong allows 10 login attempts a minute for each visitor.
+The token is kept in memory, and the cookie can't be read by scripts on the page. Passwords and cookies are stored only as hashes.
+
+Each visitor gets 10 login attempts a minute. The login service counts them in the database, because online many copies of Kong can run at once, and each one would only count its own.
 
 ### What is stored
 

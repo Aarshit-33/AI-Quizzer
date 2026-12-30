@@ -2,7 +2,7 @@
 
 All paths start with `/api`. Everything except `/api/auth` needs the header `Authorization: Bearer <access token>`.
 
-Kong allows 120 requests a minute for each visitor, and 10 a minute for signing up, logging in and starting as a guest.
+Each visitor can sign up, log in or start as a guest 10 times a minute. Kong also stops floods: every copy of it allows 120 requests a minute for each visitor.
 
 ## Login
 
